@@ -1,8 +1,12 @@
 [
-  {"name": "Dhanush", "pin": "254394", "assignment": "Arjun", "wish": "Books, coffee mugs or anything tech-y"},
-  {"name": "Priya", "pin": "161277", "assignment": "Meera", "wish": "Scented candles or a cozy blanket"},
-  {"name": "Arjun", "pin": "384918", "assignment": "Ananya", "wish": "Board games or football gear"},
-  {"name": "Meera", "pin": "929225", "assignment": "Dhanush", "wish": "Plants, journals or art supplies"},
-  {"name": "Rahul", "pin": "248469", "assignment": "Priya", "wish": "Headphones or a funny t-shirt"},
-  {"name": "Ananya", "pin": "475011", "assignment": "Rahul", "wish": "Chocolates and fairy lights"}
+  {"name": "Ankita", "pin": "305", "assignment": "Nidhi", "wish": ""},
+  {"name": "Akul", "pin": "204", "assignment": "Suchismita", "wish": ""},
+  {"name": "Murali", "pin": "726", "assignment": "Kiran", "wish": ""},
+  {"name": "Kevin", "pin": "384", "assignment": "Ankita", "wish": ""},
+  {"name": "Rashmi", "pin": "777", "assignment": "Sharana", "wish": ""},
+  {"name": "Dhanush", "pin": "214", "assignment": "Akul", "wish": ""},
+  {"name": "Sharana", "pin": "483", "assignment": "Dhanush", "wish": ""},
+  {"name": "Kiran", "pin": "171", "assignment": "Kevin", "wish": ""},
+  {"name": "Nidhi", "pin": "719", "assignment": "Rashmi", "wish": ""},
+  {"name": "Suchismita", "pin": "208", "assignment": "Murali", "wish": ""}
 ]

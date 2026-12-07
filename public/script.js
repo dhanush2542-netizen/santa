@@ -123,11 +123,9 @@
 
     $("error").textContent = "";
     $("pin").value = "";
-    $("greet").textContent = `Ho Ho Ho, ${data.name}! 🎅`;
+    $("greet").textContent = "Ho Ho Ho! 🎅 Tap on the stocking to see who you're gifting!";
     $("target").textContent = data.to;
     $("wish").textContent = data.wish ? `💡 Wishlist: ${data.wish}` : "";
-    $("stockingName").textContent = data.name;
-    $("stockingName").style.fontSize = data.name.length > 9 ? `${Math.max(18, 300 / data.name.length)}px` : "";
     $("gift").classList.remove("open");
     $("hint").style.display = "";
     $("lookup").classList.add("hidden");
@@ -138,6 +136,7 @@
     if ($("gift").classList.contains("open")) return;
     $("gift").classList.add("open");
     $("hint").style.display = "none";
+    $("greet").textContent = "Ho Ho Ho! 🎅";
     jingle();
     confetti();
   });

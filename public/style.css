@@ -118,10 +118,6 @@ button.secondary { margin-top: 20px; background: linear-gradient(135deg, #2e7d32
 .stocking.open { animation: jiggle .6s ease-out; }
 @keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @keyframes jiggle { 20% { transform: rotate(-8deg); } 45% { transform: rotate(6deg); } 70% { transform: rotate(-3deg); } }
-#stockingName {
-  font: 700 34px "Mountains of Christmas", cursive; fill: #9aa3a8;
-  stroke: #cfd5d8; stroke-width: .6; paint-order: stroke; letter-spacing: 1px;
-}
 .garl { fill: none; stroke: #ffe082; stroke-width: 2; stroke-dasharray: 1 7; stroke-linecap: round; }
 .stocking .garl { stroke-width: 5; stroke: #ffd54f; }
 .tree-star { fill: #ffd54f; stroke: #f9a825; stroke-width: 1.5; animation: glow 1.4s infinite alternate; }
