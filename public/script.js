@@ -54,11 +54,11 @@
     matches.forEach((n, i) => {
       const li = document.createElement("li");
       li.setAttribute("role", "option");
+      li.tabIndex = -1;
       const at = n.toLowerCase().indexOf(q);
       li.innerHTML = q ? `${esc(n.slice(0, at))}<b>${esc(n.slice(at, at + q.length))}</b>${esc(n.slice(at + q.length))}` : esc(n);
       li.classList.toggle("active", i === active);
-      // pointerdown fires before the input loses focus, so the tap isn't lost on mobile
-      li.addEventListener("pointerdown", (e) => { e.preventDefault(); pick(n); });
+      li.addEventListener("click", () => pick(n));
       list.appendChild(li);
     });
     openList(true);
@@ -76,7 +76,7 @@
   }
   nameInput.addEventListener("input", () => renderList(false));
   nameInput.addEventListener("focus", () => renderList(people.some((p) => p.name === nameInput.value)));
-  nameInput.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== nameInput) openList(false); }, 120));
+  nameInput.addEventListener("blur", () => setTimeout(() => { if (!$("combo").contains(document.activeElement)) openList(false); }, 120));
   document.addEventListener("pointerdown", (e) => { if (!$("combo").contains(e.target)) openList(false); });
   nameInput.addEventListener("keydown", (e) => {
     if (list.classList.contains("hidden") || !matches.length) return;
