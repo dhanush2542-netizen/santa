@@ -28,9 +28,6 @@
     }
     renderMeta();
     for (const p of people) {
-      const opt = document.createElement("option");
-      opt.value = p.name;
-      $("names").appendChild(opt);
       const chip = document.createElement("span");
       chip.textContent = `🎄 ${p.name}`;
       chip.onclick = () => { $("name").value = p.name; $("pin").focus(); };
@@ -38,6 +35,65 @@
     }
   }
   loadParticipants();
+
+  // ---------- Searchable name dropdown ----------
+  const nameInput = $("name"), list = $("nameList");
+  let matches = [], active = -1;
+  function renderList(showAll) {
+    const q = showAll ? "" : nameInput.value.trim().toLowerCase();
+    matches = people.map((p) => p.name).filter((n) => n.toLowerCase().includes(q))
+      .sort((a, b) => a.toLowerCase().startsWith(q) === b.toLowerCase().startsWith(q) ? 0 : a.toLowerCase().startsWith(q) ? -1 : 1);
+    active = matches.length && q ? 0 : -1;
+    list.innerHTML = "";
+    if (!matches.length) {
+      const li = document.createElement("li");
+      li.className = "empty";
+      li.textContent = "❄️ No elf by that name";
+      list.appendChild(li);
+    }
+    matches.forEach((n, i) => {
+      const li = document.createElement("li");
+      li.setAttribute("role", "option");
+      const at = n.toLowerCase().indexOf(q);
+      li.innerHTML = q ? `${esc(n.slice(0, at))}<b>${esc(n.slice(at, at + q.length))}</b>${esc(n.slice(at + q.length))}` : esc(n);
+      li.classList.toggle("active", i === active);
+      // pointerdown fires before the input loses focus, so the tap isn't lost on mobile
+      li.addEventListener("pointerdown", (e) => { e.preventDefault(); pick(n); });
+      list.appendChild(li);
+    });
+    openList(true);
+  }
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  function openList(open) {
+    list.classList.toggle("hidden", !open);
+    nameInput.setAttribute("aria-expanded", open);
+    $("combo").classList.toggle("open", open);
+  }
+  function pick(n) {
+    nameInput.value = n;
+    openList(false);
+    $("pin").focus();
+  }
+  nameInput.addEventListener("input", () => renderList(false));
+  nameInput.addEventListener("focus", () => renderList(people.some((p) => p.name === nameInput.value)));
+  nameInput.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== nameInput) openList(false); }, 120));
+  document.addEventListener("pointerdown", (e) => { if (!$("combo").contains(e.target)) openList(false); });
+  nameInput.addEventListener("keydown", (e) => {
+    if (list.classList.contains("hidden") || !matches.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + matches.length) % matches.length;
+      [...list.children].forEach((li, i) => li.classList.toggle("active", i === active));
+      list.children[active].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter" && active >= 0) {
+      e.preventDefault();
+      pick(matches[active]);
+    } else if (e.key === "Escape") openList(false);
+  });
+  $("nameToggle").addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    if (list.classList.contains("hidden")) { nameInput.focus(); renderList(true); } else openList(false);
+  });
 
   // Garland on the mantel: greenery, pinecones, berries and twinkling lights
   (function buildGarland() {
@@ -102,6 +158,12 @@
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const pin = $("pin").value.trim();
+    const typed = $("name").value.trim().toLowerCase();
+    const who = people.find((p) => p.name.toLowerCase() === typed);
+    if (!typed) return fail("🎅 Please type or pick your name.");
+    if (!who) return fail("❄️ That name isn't on Santa's list. Pick it from the dropdown.");
+    $("name").value = who.name;
+    openList(false);
     if (!pin) return fail("🔒 Please enter your PIN.");
 
     $("submit").disabled = true;
@@ -147,7 +209,8 @@
     $("target").textContent = "";
     $("wish").textContent = "";
     $("name").value = "";
-    $("name").focus();
+    $("name").blur();
+    openList(false);
   });
 
   // ---------- Snow + confetti canvas ----------

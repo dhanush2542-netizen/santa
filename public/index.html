@@ -32,8 +32,12 @@
 
     <section class="card" id="lookup">
       <form id="form" autocomplete="off">
-        <input id="name" list="names" placeholder="Your name…" required />
-        <datalist id="names"></datalist>
+        <div class="combo" id="combo">
+          <input id="name" placeholder="🎅 Type or pick your name…" autocomplete="off"
+                 role="combobox" aria-expanded="false" aria-controls="nameList" />
+          <button type="button" class="combo-toggle" id="nameToggle" aria-label="Show all names" tabindex="-1"></button>
+          <ul class="combo-list hidden" id="nameList" role="listbox"></ul>
+        </div>
         <input id="pin" class="pin" type="password" inputmode="numeric"
                placeholder="Your PIN 🔒" title="Your private PIN" required />
         <button type="submit" id="submit">Reveal 🎄</button>
