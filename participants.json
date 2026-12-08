@@ -1,12 +1,12 @@
 [
-  {"name": "Ankita", "pin": "305", "assignment": "Nidhi", "wish": "Anything except desserts, chocolates or plants."},
-  {"name": "Akul", "pin": "204", "assignment": "Suchismita", "wish": ""},
-  {"name": "Murali", "pin": "726", "assignment": "Kiran", "wish": ""},
-  {"name": "Kevin", "pin": "384", "assignment": "Ankita", "wish": ""},
-  {"name": "Rashmi", "pin": "777", "assignment": "Sharana", "wish": ""},
-  {"name": "Dhanush", "pin": "214", "assignment": "Akul", "wish": ""},
-  {"name": "Sharana", "pin": "483", "assignment": "Dhanush", "wish": ""},
-  {"name": "Kiran", "pin": "171", "assignment": "Kevin", "wish": ""},
-  {"name": "Nidhi", "pin": "719", "assignment": "Rashmi", "wish": ""},
-  {"name": "Suchismita", "pin": "208", "assignment": "Murali", "wish": ""}
+  {"name": "Murali", "pin": "726", "assignment": "Nidhi", "wish": ""},
+  {"name": "Akul", "pin": "204", "assignment": "Dhanush", "wish": ""},
+  {"name": "Nidhi", "pin": "719", "assignment": "Akul", "wish": ""},
+  {"name": "Sharana", "pin": "483", "assignment": "Suchismita", "wish": ""},
+  {"name": "Kevin", "pin": "384", "assignment": "Kiran", "wish": ""},
+  {"name": "Rashmi", "pin": "777", "assignment": "Kevin", "wish": ""},
+  {"name": "Dhanush", "pin": "214", "assignment": "Sharana", "wish": ""},
+  {"name": "Ankita", "pin": "305", "assignment": "Murali", "wish": "Anything except desserts, chocolates or plants."},
+  {"name": "Kiran", "pin": "171", "assignment": "Ankita", "wish": ""},
+  {"name": "Suchismita", "pin": "208", "assignment": "Rashmi", "wish": ""}
 ]
