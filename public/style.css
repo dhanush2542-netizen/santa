@@ -168,16 +168,6 @@ button.secondary { margin-top: 20px; background: linear-gradient(135deg, #2e7d32
 .wish { font-size: .9rem; color: #2e7d32; margin-top: 6px; }
 .hint { opacity: .8; animation: pulse 1.5s infinite; }
 
-/* Participants */
-.participants { margin-top: 40px; }
-.participants h3 { font-family: "Mountains of Christmas", cursive; font-size: 2rem; color: #ffd54f; }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
-.chips span {
-  padding: 6px 14px; border-radius: 20px; background: rgba(255,255,255,.15); cursor: pointer;
-  transition: transform .2s, background .2s;
-}
-.chips span:hover { transform: translateY(-3px) rotate(-2deg); background: #c62828; }
-
 /* Scene */
 .scene { position: fixed; bottom: 0; left: 0; right: 0; height: 280px; pointer-events: none; z-index: 3; }
 .ground {

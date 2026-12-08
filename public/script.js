@@ -15,7 +15,7 @@
   }
   renderMeta();
 
-  // ---------- Santa's List ----------
+  // ---------- Participants ----------
   async function loadParticipants() {
     try {
       const res = await fetch("/api/participants", { cache: "no-store" });
@@ -27,12 +27,6 @@
       return;
     }
     renderMeta();
-    for (const p of people) {
-      const chip = document.createElement("span");
-      chip.textContent = `🎄 ${p.name}`;
-      chip.onclick = () => { $("name").value = p.name; $("pin").focus(); };
-      $("chips").appendChild(chip);
-    }
   }
   loadParticipants();
 
